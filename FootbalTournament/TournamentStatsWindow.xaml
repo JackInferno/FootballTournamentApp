@@ -1,0 +1,47 @@
+﻿<Window x:Class="FootbalTournament.TournamentStatsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Підсумки турніру" Height="380" Width="450"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#FF1E1E1E" Foreground="White">
+
+    <Grid>
+        <Image Source="footballteam.jpg" Stretch="UniformToFill">
+            <Image.Effect>
+                <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.6" ShadowDepth="0"/>
+            </Image.Effect>
+        </Image>
+
+        <Border Background="#EE111111" Margin="20" Padding="20" CornerRadius="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="ПІДСУМКОВА СТАТИСТИКА" FontSize="16" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Foreground="#FF33CCFF" Margin="0,0,0,20"/>
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Top">
+
+                    <TextBlock Text="Матчів зіграно в турнірі:" FontSize="11" Foreground="#FFAAAAAA"/>
+                    <TextBlock x:Name="TxtTotalMatches" Text="0" FontSize="14" FontWeight="Bold" Margin="0,2,0,12"/>
+
+                    <TextBlock Text="Всього забито голів:" FontSize="11" Foreground="#FFAAAAAA"/>
+                    <TextBlock x:Name="TxtTotalGoals" Text="0" FontSize="14" FontWeight="Bold" Foreground="#FF88FF88" Margin="0,2,0,12"/>
+
+                    <TextBlock Text="Найкраща атака турніру:" FontSize="11" Foreground="#FFAAAAAA"/>
+                    <TextBlock x:Name="TxtBestAttack" Text="Немає даних" FontSize="14" FontWeight="Bold" Foreground="#FFFFDD55" Margin="0,2,0,12"/>
+
+                    <TextBlock Text="Найкращий бомбардир:" FontSize="11" Foreground="#FFAAAAAA"/>
+                    <TextBlock x:Name="TxtTopScorer" Text="Немає даних" FontSize="14" FontWeight="Bold" Foreground="#FF33CCFF"/>
+
+                </StackPanel>
+
+                <Button Grid.Row="2" Content="ОК" Click="Close_Click" Width="90" Height="28" HorizontalAlignment="Right"
+                        Background="#FF007ACC" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

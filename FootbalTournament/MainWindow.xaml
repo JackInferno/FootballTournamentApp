@@ -1,0 +1,189 @@
+﻿<Window x:Class="FootbalTournament.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FootbalTournament — Монітор футбольного турніру" Height="500" Width="950"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Image Source="82074565.jpg" Stretch="UniformToFill">
+            <Image.Effect>
+                <DropShadowEffect BlurRadius="0" Color="Black" Opacity="0.5" ShadowDepth="0"/>
+            </Image.Effect>
+        </Image>
+
+        <DockPanel Visibility="Visible">
+
+            <Menu DockPanel.Dock="Top" Background="#CC111111" Foreground="White" Padding="2">
+                <MenuItem Header="_Файл" Foreground="White">
+                    <MenuItem Header="_Відкрити базу..." Click="MenuOpen_Click" Foreground="Black"/>
+                    <MenuItem Header="_Зберегти базу..." Click="MenuSave_Click" Foreground="Black"/>
+                    <Separator/>
+                    <MenuItem Header="Ви_хід" Click="MenuExit_Click" Foreground="Black"/>
+                </MenuItem>
+                <MenuItem Header="_Команди" Foreground="White">
+                    <MenuItem Header="_Додати команду" Click="MenuAddTeam_Click" Foreground="Black"/>
+                </MenuItem>
+            </Menu>
+
+            <ToolBarTray DockPanel.Dock="Top" Background="#CC111111">
+                <ToolBar Background="Transparent" BorderThickness="0" Margin="5,5,5,5">
+                    <Button ToolTip="Відкрити файл бази даних" Click="MenuOpen_Click" Foreground="White" Background="#33FFFFFF" BorderBrush="#88FFFFFF" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📂" Margin="0,0,5,0"/>
+                            <TextBlock Text="Відкрити"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button ToolTip="Інформація про розробника" Click="MenuAbout_Click" Foreground="White" Background="#3333CCFF" BorderBrush="#8833CCFF" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ℹ️" Margin="0,0,5,0"/>
+                            <TextBlock Text="Про програму"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button ToolTip="Зберегти поточний турнір у файл" Click="MenuSave_Click" Foreground="White" Background="#33FFFFFF" BorderBrush="#88FFFFFF" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="💾" Margin="0,0,5,0"/>
+                            <TextBlock Text="Зберегти"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Background="White" Opacity="0.3" Margin="5,0"/>
+
+                    <Button ToolTip="Додати нову команду до турніру" Click="MenuAddTeam_Click" Foreground="White" Background="#3333FF33" BorderBrush="#8833FF33" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="➕" Margin="0,0,5,0"/>
+                            <TextBlock Text="Команда"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button ToolTip="Редагувати обрану команду" Click="MenuEditTeam_Click" Foreground="White" Background="#33FFA500" BorderBrush="#88FFA500" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="✏️" Margin="0,0,5,0"/>
+                            <TextBlock Text="Редагувати"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button ToolTip="Видалити обрану команду" Click="MenuDeleteTeam_Click" Foreground="White" Background="#33FF3333" BorderBrush="#88FF3333" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🗑️" Margin="0,0,5,0"/>
+                            <TextBlock Text="Видалити"/>
+                        </StackPanel>
+                    </Button>
+                    <Button ToolTip="Підсумкова статистика турніру" Click="MenuStats_Click" Foreground="White" Background="#3333CCFF" BorderBrush="#8833CCFF" Margin="2,0" Padding="5,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📊" Margin="0,0,5,0"/>
+                            <TextBlock Text="Статистика"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Separator Width="1" Background="White" Opacity="0.3" Margin="10,2"/>
+                    <TextBlock Text="🔍" Foreground="White" VerticalAlignment="Center" Margin="5,0"/>
+                    <TextBox x:Name="SearchInput" Width="180" Height="24" Background="#33FFFFFF" Foreground="White" 
+                             BorderBrush="#88FFFFFF" VerticalContentAlignment="Center" Padding="5,0" 
+                             ToolTip="Швидкий пошук команди за назвою" TextChanged="SearchInput_TextChanged"/>
+                </ToolBar>
+            </ToolBarTray>
+
+            <StatusBar DockPanel.Dock="Bottom" Background="#CC111111" Foreground="White">
+                <StatusBarItem>
+                    <TextBlock x:Name="StatusText" Text="Готово. Відкрийте або створіть нову базу турніру." Foreground="White"/>
+                </StatusBarItem>
+            </StatusBar>
+
+            <DataGrid x:Name="TournamentGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="15" 
+          HeadersVisibility="Column" GridLinesVisibility="Horizontal" 
+          HorizontalGridLinesBrush="#40FFFFFF"
+          Background="Transparent" BorderThickness="0"
+          RowBackground="#40000000" AlternatingRowBackground="#60000000"
+          Foreground="White" FontWeight="SemiBold"
+          CanUserResizeRows="False" SelectionMode="Single"
+          MouseDoubleClick="TournamentGrid_MouseDoubleClick">
+
+                <DataGrid.ColumnHeaderStyle>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#DD111111"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Padding" Value="10,5"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="White"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    </Style>
+                </DataGrid.ColumnHeaderStyle>
+
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#FF007ACC"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Назва команди" Binding="{Binding Name}" Width="*">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Left"/>
+                                <Setter Property="Margin" Value="10,0,0,0"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Ігри" Binding="{Binding GamesPlayed}" Width="Auto">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="В" Binding="{Binding Wins}" Width="Auto" Foreground="#FF88FF88">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Н" Binding="{Binding Draws}" Width="Auto" Foreground="#FFFFFF88">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="П" Binding="{Binding Losses}" Width="Auto" Foreground="#FFFF8888">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="РМ" Binding="{Binding GoalDifference}" Width="Auto">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Очки" Binding="{Binding Points}" Width="Auto" SortDirection="Descending">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontSize" Value="13"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</Window>

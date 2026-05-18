@@ -1,0 +1,50 @@
+﻿<Window x:Class="FootbalTournament.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Про програму" Height="360" Width="550"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#FF1E1E1E" Foreground="White">
+
+    <Grid Margin="15">
+        <Border Background="#DD111111" CornerRadius="10" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Margin="0,0,15,0" BorderBrush="#FF33CCFF" BorderThickness="1.5">
+                    <Image Source="SCN_20260518_160618.jpg" Stretch="UniformToFill" Margin="-74,4,0,5"/>
+                </Border>
+
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" VerticalAlignment="Top">
+                        <TextBlock Text="КУРСОВА РОБОТА" FontSize="14" FontWeight="Bold" Foreground="#FF33CCFF" Margin="0,0,0,2"/>
+                        <TextBlock Text="з дисципліни ООП" FontSize="11" Foreground="#FFAAAAAA" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Тема проєкту:" FontSize="10" Foreground="#FFAAAAAA"/>
+                        <TextBlock Text="Електронна таблиця-монітор футбольного турніру" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Розробник:" FontSize="10" Foreground="#FFAAAAAA"/>
+                        <TextBlock Text="Гладун О. О." FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,2"/>
+                        <TextBlock Text="Студент 2 курсу, група КС-22" FontSize="12" Foreground="#FFCCCCCC" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Спеціальність:" FontSize="10" Foreground="#FFAAAAAA"/>
+                        <TextBlock Text="121 Інженерія програмного забезпечення" FontSize="11" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Навчальний заклад:" FontSize="10" Foreground="#FFAAAAAA"/>
+                        <TextBlock Text="ЧНУ імені Богдана Хмельницького" FontSize="11" TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <Button Grid.Row="1" Content="ОК" Click="Ok_Click" Width="80" Height="26" HorizontalAlignment="Right"
+                            Background="#FF007ACC" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
